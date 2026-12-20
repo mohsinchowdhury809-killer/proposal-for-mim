@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahim ❤️ Mim | Forever Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@400;500;700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --pink:#ff3c9e;
+ --light:#ffb5dc;
+ --deep:#b90065;
+ --white:#fff4fa;
+}
+
+body{
+ background:#07020b;
+ color:white;
+ font-family:'Hind Siliguri',sans-serif;
+ overflow:hidden;
+ min-height:100dvh;
+}
+
+#stars,#particles{
+ position:fixed;inset:0;
+ width:100%;height:100%;
+ pointer-events:none;
+}
+#stars{z-index:0}
+#particles{z-index:1}
+
+.ambient{
+ position:fixed;inset:-30%;
+ z-index:0;pointer-events:none;
+ background:
+ radial-gradient(circle at 50% 45%,#8c07502b,transparent 35%),
+ radial-gradient(circle at 20% 80%,#ff168e15,transparent 30%),
+ radial-gradient(circle at 80% 20%,#a000ff12,transparent 30%);
+ animation:ambient 9s ease-in-out infinite alternate;
+}
+@keyframes ambient{
+ to{transform:scale(1.15) rotate(8deg);opacity:.65}
+}
+
+.petals{
+ position:fixed;inset:0;pointer-events:none;
+ overflow:hidden;z-index:2;
+}
+.petal{
+ position:absolute;top:-30px;
+ color:#ff6caf;
+ font-size:17px;
+ opacity:0;
+ filter:drop-shadow(0 0 7px #ff168e);
+ animation:petalfall linear infinite;
+}
+@keyframes petalfall{
+ 0%{transform:translateY(-5vh) rotate(0) translateX(0);opacity:0}
+ 15%{opacity:.7}
+ 100%{transform:translateY(110vh) rotate(650deg) translateX(80px);opacity:0}
+}
+
+.page{
+ position:absolute;inset:0;z-index:3;
+ display:none;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+ padding:18px 15px 35px;
+ overflow-y:auto;
+}
+.page.active{display:flex;animation:pageIn .9s ease both}
+@keyframes pageIn{
+ from{opacity:0;transform:scale(.94) translateY(15px);filter:blur(5px)}
+ to{opacity:1;transform:scale(1);filter:blur(0)}
+}
+
+.eyebrow{
+ color:#ffb2d8;font-size:10px;
+ letter-spacing:4px;text-transform:uppercase;
+ margin-bottom:8px;
+}
+.glow{
+ color:var(--light);
+ text-shadow:0 0 8px #ff168e,0 0 20px #ff168e,0 0 45px #ff168e;
+}
+h1{
+ font-size:clamp(27px,7vw,55px);
+ line-height:1.2;margin:12px 0;
+}
+h2{
+ font-size:clamp(19px,5vw,30px);
+ line-height:1.35;margin:9px 0;
+}
+p{
+ color:#f9dce9;
+ font-size:clamp(14px,3.8vw,18px);
+ line-height:1.8;
+}
+
+.names{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(17px,5vw,27px);
+ font-weight:900;
+ letter-spacing:2px;
+ color:white;
+ text-shadow:0 0 10px #ff168e,0 0 25px #ff168e,0 0 55px #ff168e;
+ animation:nameGlow 2s ease-in-out infinite alternate;
+}
+@keyframes nameGlow{
+ to{text-shadow:0 0 18px #ff168e,0 0 40px #ff168e,0 0 75px #ff168e}
+}
+
+.script{
+ font-family:'Great Vibes',cursive;
+ color:#ff9dce;
+ font-size:clamp(35px,9vw,65px);
+ text-shadow:0 0 12px #ff168e,0 0 30px #ff168e;
+}
+
+.heart-scene{
+ position:relative;
+ width:min(88vw,390px);
+ height:285px;
+ flex-shrink:0;
+}
+#heart{
+ width:100%;height:100%;
+ filter:drop-shadow(0 0 13px #ff168e);
+}
+.heart-center{
+ position:absolute;inset:0;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;
+ pointer-events:none;
+}
+.heart-center .names{
+ font-size:clamp(18px,5vw,28px);
+}
+.heart-center .mini{
+ font-family:Orbitron;
+ font-size:10px;letter-spacing:3px;
+ color:#ffc2e1;margin-top:7px;
+ text-shadow:0 0 10px #ff168e;
+}
+
+.halo{
+ position:absolute;
+ width:185px;height:185px;
+ border:1px solid #ff6caf55;
+ border-radius:50%;
+ left:50%;top:50%;
+ transform:translate(-50%,-50%);
+ box-shadow:0 0 35px #ff168e22,inset 0 0 25px #ff168e22;
+ animation:halo 5s linear infinite;
+}
+.halo:before,.halo:after{
+ content:"";position:absolute;inset:12px;
+ border:1px dashed #ff9bce55;border-radius:50%;
+}
+.halo:after{inset:-12px;border-style:solid;opacity:.35}
+@keyframes halo{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+.big-number{
+ font-family:Orbitron;
+ font-size:clamp(48px,14vw,95px);
+ font-weight:900;color:#ff75ba;
+ text-shadow:0 0 12px #ff168e,0 0 35px #ff168e,0 0 75px #ff168e;
+ animation:beat 2s ease-in-out infinite;
+}
+@keyframes beat{
+ 0%,100%{transform:scale(1)}
+ 10%{transform:scale(1.12)}
+ 20%{transform:scale(1)}
+ 30%{transform:scale(1.08)}
+ 45%{transform:scale(1)}
+}
+
+.binary-line{
+ font-family:Orbitron;
+ font-size:11px;
+ letter-spacing:5px;
+ color:#ff80bd;
+ text-shadow:0 0 10px #ff168e;
+ animation:binaryPulse 2s infinite;
+}
+@keyframes binaryPulse{50%{opacity:.35;letter-spacing:8px}}
+
+.divider{
+ width:75px;height:2px;margin:15px auto;
+ background:linear-gradient(90deg,transparent,#ff168e,transparent);
+ box-shadow:0 0 15px #ff168e;
+}
+
+button{
+ border:1px solid #ff8bc5;
+ background:linear-gradient(135deg,#ff168e,#a90060);
+ color:white;border-radius:50px;
+ padding:11px 24px;margin:8px 5px;
+ font-family:'Hind Siliguri',sans-serif;
+ font-size:15px;cursor:pointer;
+ box-shadow:0 0 18px #ff168e70,inset 0 0 10px #ffffff18;
+ transition:.3s;
+}
+button:hover{
+ transform:translateY(-3px) scale(1.04);
+ box-shadow:0 0 30px #ff168e;
+}
+.secondary{
+ background:transparent;color:#ffb2d8;
+ box-shadow:0 0 12px #ff168e30;
+}
+.button-row{margin-top:15px}
+
+.typing{
+ min-height:60px;
+ color:#ffc3e1;
+ font-size:clamp(15px,4vw,20px);
+}
+
+.signature{
+ color:#ff9bce;
+ font-family:'Great Vibes',cursive;
+ font-size:31px;margin-top:13px;
+}
+
+.footer{
+ position:fixed;bottom:8px;left:0;right:0;
+ text-align:center;z-index:5;
+ color:#bd719a;font-size:10px;letter-spacing:2px;
+ pointer-events:none;
+}
+
+@media(max-width:380px){
+ .page{padding:12px 12px 30px}
+ .heart-scene{height:225px;width:80vw}
+ .halo{width:150px;height:150px}
+ h1{font-size:26px}
+ h2{font-size:19px}
+ p{font-size:14px;line-height:1.65}
+ button{padding:9px 19px;font-size:13px}
+}
+@media(max-height:680px){
+ .page{justify-content:flex-start;padding-top:12px;padding-bottom:32px}
+ .heart-scene{height:190px;width:min(70vw,270px)}
+ .halo{width:135px;height:135px}
+ h1{margin:6px 0}
+ h2{margin:5px 0}
+ .divider{margin:8px auto}
+ p{line-height:1.55}
+}
+</style>
+</head>
+
+<body>
+<div class="ambient"></div>
+<canvas id="stars"></canvas>
+<canvas id="particles"></canvas>
+<div class="petals" id="petals"></div>
+
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+ <div class="eyebrow">A special message for someone special</div>
+ <div class="names">MAHIM <span style="color:#ff65b4">♥</span> MIM</div>
+
+ <div class="heart-scene">
+  <div class="halo"></div>
+  <canvas id="heart"></canvas>
+  <div class="heart-center">
+   <div class="names">MIM</div>
+   <div class="mini">YOU ARE SPECIAL</div>
+  </div>
+ </div>
+
+ <div class="script">A little love story...</div>
+ <div class="binary-line">01001100 01001111 01010110 01000101</div>
+ <p style="margin-top:10px">একটা ছোট্ট গল্প… শুধু তোমার জন্য।</p>
+ <button onclick="go(2)">OPEN MY HEART ✨</button>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+ <div class="eyebrow">A little confession</div>
+ <div class="big-number">01</div>
+ <h1 class="glow">একটা কথা বলি?</h1>
+ <div class="divider"></div>
+ <div class="typing" id="type1"></div>
+ <div class="binary-line">01001000 01000101 01000001 01010010 01010100</div>
+ <button onclick="go(3)">বলতে থাকো ❤️</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+ <div class="eyebrow">Some words from my heart</div>
+ <div class="script">Dear Mim...</div>
+ <h1 class="glow">M I M</h1>
+ <p>তোমার নামটা আমার কাছে<br>
+ শুধু একটা নাম নয়,<br>
+ এটা এমন একটা অনুভূতি<br>
+ যা শব্দে বোঝানো কঠিন।</p>
+ <div class="divider"></div>
+ <p>তোমাকে সম্মান করি,<br>তোমার হাসিটা ভালো লাগার মতো।</p>
+ <div class="binary-line" style="margin-top:15px">01001001 01001100 01001001 01001011 01000101</div>
+ <button onclick="go(4)">আরও একটি কথা 💗</button>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="p4">
+ <div class="eyebrow">A special little code</div>
+ <div class="big-number">143</div>
+ <h1 class="glow">I LIKE YOU</h1>
+ <div class="divider"></div>
+ <p>হাজারো সংখ্যার ভিড়ে<br>
+ ১, ৪, ৩ — এই তিনটি সংখ্যার<br>
+ একটা সুন্দর অর্থ আছে।</p>
+ <p style="margin-top:12px">আজ সাহস করে তোমাকে<br>একটা প্রশ্ন করতে চাই।</p>
+ <div class="binary-line" style="margin-top:15px">01001101 01011001 00100000 01001000 01000101 01000001 01010010 01010100</div>
+ <button onclick="go(5)">THE QUESTION 💍</button>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="p5">
+ <div class="eyebrow">One question for you</div>
+ <div class="script">Mim...</div>
+ <h1 class="glow">WILL YOU<br>BE MINE?</h1>
+ <div class="divider"></div>
+ <p>তুমি কি আমাকে তোমার জীবনের<br>
+ একজন বিশেষ মানুষ হওয়ার সুযোগ দেবে?</p>
+ <div class="button-row">
+  <button onclick="go(6)">YES ❤️</button>
+  <button class="secondary" id="noBtn" onclick="noAnswer()">NO</button>
+ </div>
+ <p style="font-size:12px;color:#bd91a9">তোমার সিদ্ধান্তকে আমি সম্মান করব।</p>
+</section>
+
+<!-- PAGE 6 YES -->
+<section class="page" id="p6">
+ <div class="eyebrow">A beautiful beginning</div>
+ <div class="big-number">∞</div>
+ <div class="script">Forever...</div>
+ <h1 class="glow">I LOVE YOU!</h1>
+ <div class="names">MAHIM ♥ MIM</div>
+ <div class="divider"></div>
+ <p>যদি তোমার উত্তর হ্যাঁ হয়,<br>
+ তাহলে চাই আমাদের গল্পটা<br>
+ বিশ্বাস, সম্মান আর ভালোবাসায় ভরে উঠুক।</p>
+ <h2 class="glow" style="margin-top:15px">I WANT TO MARRY YOU 💍</h2>
+ <p>একদিন সুন্দর একটা ভবিষ্যৎ গড়ার<br>
+ স্বপ্ন দেখতে চাই তোমার সঙ্গে।</p>
+ <div class="signature">With love, Mahim</div>
+ <div class="binary-line" style="margin-top:12px">01001101 01001001 01001101 ♥</div>
+</section>
+
+<!-- PAGE 7 NO -->
+<section class="page" id="p7">
+ <div class="big-number">♥</div>
+ <div class="script">Thank you, Mim</div>
+ <h1 class="glow">THANK YOU</h1>
+ <div class="divider"></div>
+ <p>সত্যি কথা বলার জন্য ধন্যবাদ।<br>
+ তোমার সিদ্ধান্তকে সম্মান করি।<br>
+ তোমার জীবনের প্রতিটি দিন সুন্দর হোক।</p>
+ <div class="signature">— Mahim</div>
+</section>
+
+<div class="footer">MADE WITH LOVE • MAHIM ♥ MIM</div>
+
+<script>
+// Stars
+const stars=document.getElementById('stars');
+const sc=stars.getContext('2d');
+let starData=[];
+function resizeStars(){
+ const dpr=Math.min(devicePixelRatio||1,2);
+ stars.width=innerWidth*dpr;
+ stars.height=innerHeight*dpr;
+ stars.style.width=innerWidth+'px';
+ stars.style.height=innerHeight+'px';
+ sc.setTransform(dpr,0,0,dpr,0,0);
+ starData=Array.from({length:110},()=>({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  r:Math.random()*1.5+.3,
+  phase:Math.random()*6.28
+ }));
+}
+function drawStars(){
+ sc.clearRect(0,0,innerWidth,innerHeight);
+ starData.forEach(s=>{
+  s.phase+=.018;
+  sc.beginPath();
+  sc.arc(s.x,s.y,s.r,0,Math.PI*2);
+  sc.fillStyle=`rgba(255,180,220,${.2+.7*Math.abs(Math.sin(s.phase))})`;
+  sc.shadowColor='#ff168e';sc.shadowBlur=8;
+  sc.fill();
+ });
+ sc.shadowBlur=0;
+ requestAnimationFrame(drawStars);
+}
+resizeStars();drawStars();
+window.addEventListener('resize',resizeStars);
+
+// Sparkles and pink particles
+const particleCanvas=document.getElementById('particles');
+const pc=particleCanvas.getContext('2d');
+let particles=[];
+function resizeParticles(){
+ const dpr=Math.min(devicePixelRatio||1,2);
+ particleCanvas.width=innerWidth*dpr;
+ particleCanvas.height=innerHeight*dpr;
+ particleCanvas.style.width=innerWidth+'px';
+ particleCanvas.style.height=innerHeight+'px';
+ pc.setTransform(dpr,0,0,dpr,0,0);
+}
+function createParticles(){
+ particles=Array.from({length:45},()=>({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  r:Math.random()*2+0.5,
+  speed:Math.random()*.35+.12,
+  phase:Math.random()*6.28
+ }));
+}
+function drawParticles(){
+ pc.clearRect(0,0,innerWidth,innerHeight);
+ particles.forEach(p=>{
+  p.y-=p.speed;
+  p.phase+=.025;
+  if(p.y<0){p.y=innerHeight;p.x=Math.random()*innerWidth}
+  pc.beginPath();
+  pc.arc(p.x+Math.sin(p.phase)*5,p.y,p.r,0,Math.PI*2);
+  pc.fillStyle=`rgba(255,90,170,${.2+.6*Math.abs(Math.sin(p.phase))})`;
+  pc.shadowColor='#ff168e';pc.shadowBlur=12;pc.fill();
+ });
+ pc.shadowBlur=0;
+ requestAnimationFrame(drawParticles);
+}
+resizeParticles();createParticles();drawParticles();
+window.addEventListener('resize',()=>{resizeParticles();createParticles()});
+
+// Falling petals
+const petals=document.getElementById('petals');
+for(let i=0;i<20;i++){
+ const el=document.createElement('span');
+ el.className='petal';
+ el.textContent=['✿','♥','❀','♡'][i%4];
+ el.style.left=Math.random()*100+'%';
+ el.style.animationDuration=(8+Math.random()*12)+'s';
+ el.style.animationDelay=(-Math.random()*15)+'s';
+ el.style.fontSize=(10+Math.random()*12)+'px';
+ petals.appendChild(el);
+}
+
+// Binary heart
+const heart=document.getElementById('heart');
+const hc=heart.getContext('2d');
+let digits=[],heartTick=0;
+const heartW=390,heartH=285;
+
+function setupHeart(){
+ const dpr=Math.min(devicePixelRatio||1,2);
+ heart.width=heartW*dpr;
+ heart.height=heartH*dpr;
+ hc.setTransform(dpr,0,0,dpr,0,0);
+ digits=[];
+ for(let y=-1.35;y<=1.35;y+=.065){
+  for(let x=-1.5;x<=1.5;x+=.055){
+   if(Math.pow(x*x+y*y-1,3)-x*x*y*y*y<=0){
+    digits.push({
+     x:195+x*105,
+     y:145-y*100,
+     bit:Math.random()>.5?'1':'0',
+     phase:Math.random()*6.28
+    });
+   }
+  }
+ }
+}
+function drawHeart(){
+ hc.clearRect(0,0,heartW,heartH);
+ heartTick+=.025;
+ const pulse=1+Math.sin(heartTick*2)*.035;
+ digits.forEach((d,i)=>{
+  const x=195+(d.x-195)*pulse;
+  const y=145+(d.y-145)*pulse+Math.sin(heartTick+d.phase)*1.5;
+  hc.font='bold 10px Orbitron';
+  hc.textAlign='center';
+  hc.textBaseline='middle';
+  hc.fillStyle=i%4===0?'#ffd1e8':i%2===0?'#ff5eae':'#ff9bd0';
+  hc.shadowColor='#ff168e';
+  hc.shadowBlur=8;
+  hc.fillText(d.bit,x,y);
+ });
+ hc.shadowBlur=0;
+ requestAnimationFrame(drawHeart);
+}
+setupHeart();drawHeart();
+window.addEventListener('resize',setupHeart);
+
+// Page transitions
+function go(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+ if(n===2)typeText();
+}
+
+// Typing effect
+function typeText(){
+ const el=document.getElementById('type1');
+ const message='অনেক কথা ছিল বলার, আজ তার মধ্যে একটা কথা বলতে চাই…';
+ el.textContent='';
+ let i=0;
+ if(window.typingTimer)clearInterval(window.typingTimer);
+ window.typingTimer=setInterval(()=>{
+  el.textContent+=message.charAt(i++);
+  if(i>=message.length)clearInterval(window.typingTimer);
+ },75);
+}
+
+// Playful NO button: moves only a few times, then remains available
+let moves=0;
+const noBtn=document.getElementById('noBtn');
+noBtn.addEventListener('mouseenter',()=>{
+ if(moves<3){
+  noBtn.style.transform=`translate(${Math.random()*45-22}px,${Math.random()*35-17}px)`;
+  moves++;
+ }
+});
+noBtn.addEventListener('touchstart',()=>{
+ if(moves<3){
+  noBtn.style.transform=`translate(${Math.random()*30-15}px,${Math.random()*25-12}px)`;
+  moves++;
+ }
+},{passive:true});
+function noAnswer(){go(7)}
+</script>
+</body>
+</html>
